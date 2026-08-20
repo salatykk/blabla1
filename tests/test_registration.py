@@ -1,8 +1,7 @@
 import pytest
 import sqlite3
-import os
-from unittest.mock import patch, MagicMock
-from registration.registration import create_db, add_user, authenticate_user, display_users, user_choice, main, DB_NAME
+from unittest.mock import patch
+from registration.registration import create_db, add_user, authenticate_user, display_users, user_choice, main
 
 
 @pytest.fixture
@@ -24,18 +23,18 @@ def test_create_db(setup_database, connection):
     cursor = connection.cursor()
     cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='users';")
     table_exists = cursor.fetchone()
-    assert table_exists, "Таблица 'users' должна существовать в базе данных."
+    assert table_exists, "Таблица 'users' должна существовать."
 
 
 def test_add_new_user(setup_database):
     result = add_user('testuser', 'testuser@example.com', 'password123')
-    assert result is True, "Функция add_user должна возвращать True при успешном добавлении."
+    assert result is True, "add_user должен вернуть True."
 
 
 def test_add_duplicate_user(setup_database):
     add_user('testuser', 'testuser@example.com', 'password123')
     result = add_user('testuser', 'another@example.com', 'pass456')
-    assert result is False, "Функция add_user должна возвращать False при добавлении дубликата."
+    assert result is False, "add_user должен вернуть False при дубликате."
 
 
 def test_add_user_stored_correctly(setup_database, connection):
@@ -58,18 +57,18 @@ def test_add_multiple_users(setup_database):
 def test_authenticate_success(setup_database):
     add_user('authuser', 'auth@example.com', 'mypassword')
     result = authenticate_user('authuser', 'mypassword')
-    assert result is True, "Аутентификация должна проходить для корректных данных."
+    assert result is True, "Аутентификация должна пройти."
 
 
 def test_authenticate_wrong_password(setup_database):
     add_user('authuser', 'auth@example.com', 'mypassword')
     result = authenticate_user('authuser', 'wrongpassword')
-    assert result is False, "Аутентификация должна не проходить при неверном пароле."
+    assert result is False, "Аутентификация не должна пройти при неверном пароле."
 
 
 def test_authenticate_nonexistent_user(setup_database):
     result = authenticate_user('nobody', 'nopassword')
-    assert result is False, "Аутентификация должна не проходить для несуществующего пользователя."
+    assert result is False, "Аутентификация не должна пройти для несуществующего пользователя."
 
 
 def test_authenticate_empty_credentials(setup_database):
