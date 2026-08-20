@@ -46,7 +46,7 @@ def user_choice():
 
 def main():
     create_db()
-    display_users()  # Показать список пользователей перед выбором действия
+    display_users()
 
     choice = user_choice()
 
